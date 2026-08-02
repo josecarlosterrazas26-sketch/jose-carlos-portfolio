@@ -164,42 +164,81 @@ function Navbar() {
       {/* Menu movil */}
 
       {
-        open && (
+open && (
 
-          <div
-            className="
-            lg:hidden
-            bg-slate-900
-            px-6
-            pb-6
-            "
-          >
+<div
 
-            {
-              links.map((link,index)=>(
+className="
+md:hidden
 
-                <a
-                  key={index}
-                  href={link.href}
-                  onClick={()=>setOpen(false)}
-                  className="
-                  block
-                  py-3
-                  text-gray-300
-                  hover:text-blue-400
-                  "
-                >
-                  {link.name}
-                </a>
+px-6
+pb-6
 
-              ))
-            }
+flex
+flex-col
+
+gap-5
+
+bg-white
+dark:bg-slate-950
+
+"
+
+>
+
+{
+
+links.map((link,index)=>(
+
+<a
+
+key={index}
+
+href={link.url}
+
+onClick={()=>setOpen(false)}
+
+className="
+text-gray-700
+dark:text-gray-300
+hover:text-blue-600
+dark:hover:text-blue-400
+transition
+"
+
+>
+
+{link.name}
+
+</a>
 
 
-          </div>
+))
 
-        )
-      }
+}
+
+
+<div
+
+className="
+pt-4
+border-t
+border-gray-200
+dark:border-white/10
+"
+
+>
+
+<ThemeButton />
+
+</div>
+
+
+</div>
+
+)
+
+}
 
 
     </nav>
